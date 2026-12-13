@@ -37,10 +37,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ahmedgodasaber/maps-business-finder.git"
+    "url": "git+https://github.com/Godzilladn/maps-business-finder.git"
   },
-  "homepage": "https://github.com/Ahmedgodasaber/maps-business-finder#readme",
+  "homepage": "https://github.com/Godzilladn/maps-business-finder#readme",
   "bugs": {
-    "url": "https://github.com/Ahmedgodasaber/maps-business-finder/issues"
+    "url": "https://github.com/Godzilladn/maps-business-finder/issues"
   }
 }
