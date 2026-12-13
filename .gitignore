@@ -1,0 +1,9 @@
+node_modules/
+# Search results: real businesses' contact details, keep them out of the repo
+*.csv
+*.ndjson
+results/
+out/
+.env
+.DS_Store
+Thumbs.db

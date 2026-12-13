@@ -1,0 +1,38 @@
+{
+  "name": "maps-business-finder",
+  "version": "1.0.0",
+  "description": "Find real businesses on Google Maps (name, website, phone, address, rating) from the command line. No API key, no browser, no dependencies.",
+  "type": "module",
+  "main": "maps-business-finder.mjs",
+  "exports": "./maps-business-finder.mjs",
+  "bin": {
+    "maps-business-finder": "maps-business-finder.mjs"
+  },
+  "files": [
+    "maps-business-finder.mjs",
+    "README.md",
+    "AGENTS.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "help": "node maps-business-finder.mjs --help",
+    "smoke": "node maps-business-finder.mjs \"dentists in Miami\" --format csv --out smoke.csv"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "google-maps",
+    "google-maps-scraper",
+    "business-leads",
+    "lead-generation",
+    "local-business",
+    "places",
+    "cli",
+    "openstreetmap",
+    "ai-agent",
+    "no-api-key"
+  ],
+  "author": "Godzilla DN (https://www.godzilladn.com)",
+  "license": "MIT"
+}
