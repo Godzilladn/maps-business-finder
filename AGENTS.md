@@ -41,6 +41,16 @@ node maps-business-finder.mjs "<business type> in <place>" [more searches...] [o
 
 Keep volumes modest. A few searches or one grid sweep at a time is fine. Thousands of requests an hour will get the IP blocked for a while.
 
+## Limits
+
+- About 200 results per search (10 requests of 20). A plain search takes about 10 to 20 seconds.
+- `--grid` goes from 1 to 8. Each tile is up to 10 requests, so 8x8 is up to 640 requests per search line. Start with the default and only go higher if you need more.
+- `--by-city` covers 3 to 50 cities (default 12) and skips places under 10,000 people. For rural areas use a grid sweep.
+- Google's exact rate limit is unknown. Several hundred requests in one run have worked, but thousands an hour get blocked.
+- No emails, review counts or opening hours. `rating` and `website` are often `null`.
+- Tested on US cities. Other countries usually work but are untested.
+- No time limit by default. Pass `--budget <seconds>` if you must finish within a time, and the tool keeps what it found.
+
 ## Fields
 
 `name`, `website`, `domain`, `phone`, `address`, `city`, `category`, `rating`, `lat`, `lon`, `fid` (Google's place ID), `mapsUrl`. Any of these except `name` can be `null`.

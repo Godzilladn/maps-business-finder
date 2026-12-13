@@ -144,9 +144,46 @@ Place names for `--area` are looked up on OpenStreetMap ([Nominatim](https://nom
 
 ## Limits
 
-- **Rate limits.** Google limits requests per IP address. A few searches at a time is fine, but thousands an hour will get you blocked for a while. If the note mentions a rate limit, wait a minute and use a smaller `--grid` or `--concurrency 3`.
+### Numbers at a glance
+
+| Limit | Value | Why |
+|---|---|---|
+| Results per search | about 200 | Google stops paging there. "roofing contractors in phoenix" gave 185 |
+| Results per page | 20 | Google's page size. One search is at most 10 requests |
+| Pause between pages | 0.4 s | To stay gentle on Google |
+| Pause between plain searches | 0.8 s | Same reason |
+| Time per plain search | about 10 to 20 s | 10 pages plus the pauses |
+| Grid size | 1x1 to 8x8 | `--grid`. The default aims at tiles of about 45 km |
+| Requests per grid sweep | 10 per tile, up to 640 (8x8) per search line | Every tile is paged to its own 200 |
+| Grid requests at once | 6 (default) | `--concurrency`. Lower it if Google starts refusing |
+| Cities per `--by-city` run | 3 to 50 (default 12) | `--cities` |
+| Smallest city in `--by-city` | 10,000 people | Smaller towns are skipped. Use a grid sweep for rural areas |
+| Requests per city | up to 10 per search line | One full search per city |
+| Timeout per Google request | 30 s | |
+| Timeout per OpenStreetMap request | 20 s for a place lookup, 60 s for a city list (3 servers, 2 rounds, 3 min in total) | Those public servers are often busy |
+| Place lookups | 1 per second | OpenStreetMap's usage policy |
+| Total run time | no limit unless you pass `--budget <seconds>` | With `--budget`, the run stops and keeps what it found |
+
+### Google's rate limit
+
+Google does not publish its limit, and this tool has not measured the exact point where it starts refusing. What is known:
+
+- Plain searches and grid sweeps of a few hundred requests have run without trouble from one IP address.
+- A steady flow of thousands of requests an hour will get the IP blocked for a while.
+- When Google refuses, the note says so and the tool keeps everything it found before the refusal. Wait at least a minute, then use a smaller `--grid` or `--concurrency 3`. Running from several IP addresses spreads the load.
+
+### What the data does not include
+
+- **No emails.** Google Maps listings do not show them. Visit each `website` and read its contact page.
+- **No review counts, opening hours or photos.** Only the fields listed under [Output](#output).
+- **Any field except `name` can be `null`.** Many businesses have no website, and `rating` is sometimes missing (often when a search matches only one business).
+- **US-tested.** Requests ask for US results (`gl=us`), and every test so far was on US cities. Other countries usually work because Google reads the place from your words, but they have not been tested.
+
+### Other limits
+
 - **Unofficial.** This uses an undocumented endpoint, not the official Places API, so Google can change it at any time. If every search starts returning nothing, please open an issue.
 - **OpenStreetMap is sometimes slow.** `--area` and `--by-city` depend on free public servers. If you get "Could not find" or "No cities found", wait a minute and try again. Set `MAPS_FINDER_CONTACT` to your email or site so they can reach you if needed: `MAPS_FINDER_CONTACT=you@example.com node maps-business-finder.mjs ...`
+- **Duplicates are removed by Google's place ID**, so a business found by two searches or two tiles appears once.
 
 ## Responsible use
 
