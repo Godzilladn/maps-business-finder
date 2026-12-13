@@ -34,5 +34,13 @@
     "no-api-key"
   ],
   "author": "Godzilla DN (https://www.godzilladn.com)",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ahmedgodasaber/maps-business-finder.git"
+  },
+  "homepage": "https://github.com/Ahmedgodasaber/maps-business-finder#readme",
+  "bugs": {
+    "url": "https://github.com/Ahmedgodasaber/maps-business-finder/issues"
+  }
 }

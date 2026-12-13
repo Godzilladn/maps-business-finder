@@ -26,7 +26,7 @@ The real output also has `website`, `phone`, `address`, `lat`, `lon` and a Googl
 You need [Node.js](https://nodejs.org) 18 or newer. Nothing else.
 
 ```bash
-git clone https://github.com/<you>/maps-business-finder.git
+git clone https://github.com/Ahmedgodasaber/maps-business-finder.git
 cd maps-business-finder
 node maps-business-finder.mjs --help
 ```
