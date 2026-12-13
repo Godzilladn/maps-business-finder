@@ -7,6 +7,10 @@ Find real businesses on Google Maps from the command line: name, website, phone,
 - **No dependencies.** One file, plain Node 18 or newer.
 - **Past the 200 limit.** Google stops one search near 200 results. The tool can split an area into tiles or search city by city, and each tile or city gets its own 200.
 
+[![Grid sweep: 297 roofing businesses from one city. Click to watch the full 4-minute tutorial.](docs/preview.gif)](docs/tutorial.mp4)
+
+**[Watch the 4-minute video tutorial](docs/tutorial.mp4)**: install, the three search modes, the options, using it from code, and letting an AI agent run it.
+
 ```bash
 node maps-business-finder.mjs "coffee roasters in Portland" --format csv --out portland.csv
 ```
